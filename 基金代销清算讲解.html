@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基金代销机构的资金清算 · 新人讲解</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--sub:#5b6675;--mut:#8a94a3;--line:#e3e8ef;--pri:#3b5bdb;--pri-bg:#eef2ff;--ok:#0ca678;--ok-bg:#e6f7f1;--warn:#e8930c;--warn-bg:#fdf3e3;--err:#e03131;--err-bg:#fcebeb;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+.hero{background:linear-gradient(180deg,#3b5bdb,#4263eb);color:#fff;padding:52px 20px 44px;text-align:center}
+.hero h1{margin:0;font-size:30px;font-weight:700}
+.hero p{margin:14px auto 0;max-width:760px;font-size:15px;opacity:.94}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:26px 0;font-size:14px}
+.toc b{color:var(--pri)}
+.toc a{color:var(--sub);text-decoration:none}
+section{margin-top:38px}
+h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--pri);color:#fff;font-size:14px;flex:none}
+.lead{color:var(--sub);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
+.mod.hl{border:1.5px solid var(--pri);background:var(--pri-bg)}
+.mod .t{font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;background:var(--pri);color:#fff}
+.mod ul{margin:0;padding-left:18px;color:var(--sub);font-size:13px}
+.mod li{margin:4px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0;overflow-x:auto}
+.fig svg{display:block;margin:0 auto;min-width:640px}
+.steps{counter-reset:s;display:grid;gap:12px;margin:6px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 54px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--pri-bg);color:var(--pri);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step h4{margin:0 0 4px;font-size:15px}
+.step p{margin:0;color:var(--sub);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
+.acc{font-weight:600;color:var(--pri)}
+.note{background:var(--warn-bg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
+.tip{background:var(--ok-bg);border-left:4px solid var(--ok);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.tl .d{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pri);border-radius:8px;padding:12px}
+.tl .d b{color:var(--pri)}
+.tl .d span{display:block;color:var(--sub);font-size:12.5px;margin-top:4px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
+.gl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+.gl b{color:var(--pri)}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:var(--pri-bg);color:var(--pri);margin:2px 4px 2px 0}
+.f{color:var(--mut);font-size:12.5px}
+@media(max-width:620px){.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>基金代销机构的资金清算</h1>
+  <p>写给初次接触这块业务的你 —— 我们从"一笔赎回是怎么变成钱打到客户卡里"讲起，串清整个资金清算工作。</p>
+</div>
+<div class="wrap">
+
+<section id="s1">
+  <h2><span class="n">1</span>先搞懂：作为代销机构，我们在做什么</h2>
+  <p class="lead">一句话：<b>投资者在我们这里买/卖基金，我们要保证「份额算对、钱交准、账对平」。</b></p>
+  <div class="card">
+    <p>基金赎回，本质是「把投资者的份额换成钱，再把钱打到投资者银行账户」。涉及四方：</p>
+    <div>
+      <span class="pill">投资者</span> 钱的最终收付方
+      <span class="pill" style="margin-left:14px">销售机构 / 代销渠道</span> 就是我们，面向客户、落地打款
+      <span class="pill" style="margin-left:14px">基金公司 + TA</span> 算份额、出确认、登记
+      <span class="pill" style="margin-left:14px">托管行 / 基金资产</span> 钱真正的源头
+    </div>
+    <p style="margin-bottom:0">正常资金路径：<span class="acc">托管（基金资产）→ 销售机构归集/备付账户 → 客户账户</span>。这条链路有时滞，所以客户实际到账会慢。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>业务全景：7 大运营模块</h2>
+  <p class="lead">先建立整体印象。我们日常的所有动作都在这 7 块里，其中「交易与清算」是本文重点（蓝色高亮）。</p>
+  <div class="card" style="padding:14px 18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 26px;font-size:13.5px">
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span class="acc" style="flex:none;width:118px">① 产品与准入</span><span style="color:var(--sub)">代销协议 · 尽调评级 · 参数维护</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span class="acc" style="flex:none;width:118px">② 销售与适当性</span><span style="color:var(--sub)">风险测评/双录 · 开户 · 交易受理</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);background:var(--pri-bg);margin:0 -8px;padding-left:8px;padding-right:8px"><span class="acc" style="flex:none;width:118px">③ 交易与清算 ★</span><span style="color:var(--sub)">报送TA · 份额登记 · 资金清算 · 对账差错</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span class="acc" style="flex:none;width:118px">④ 运营与客服</span><span style="color:var(--sub)">账户变更 · 分红处理 · 对账单</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span class="acc" style="flex:none;width:118px">⑤ 合规与风控</span><span style="color:var(--sub)">反洗钱KYC · 监管报送 · 回访</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span class="acc" style="flex:none;width:118px">⑥ 系统与数据</span><span style="color:var(--sub)">TA/支付对接 · 报表监控</span></div>
+      <div style="display:flex;gap:8px;padding:6px 0"><span class="acc" style="flex:none;width:118px">⑦ 财务与费用</span><span style="color:var(--sub)">申赎费 · 销售服务费/尾随佣金</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>钱怎么走：正向 / 逆向 与 垫资</h2>
+  <p class="lead">清算系统把资金往来分成两个方向，<b>申购和赎回都有各自的资金清算工作</b>，各自独立跑批、独立对账：</p>
+  <div class="card">
+    <span class="pill">正向批次</span> 钱从客户流出：认购 / 申购 / 定投<br>
+    <span class="pill" style="margin-top:8px">逆向批次</span> 钱从基金流回客户：赎回 / 分红 / 申购失败退款
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',system-ui,sans-serif">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b6675"/></marker>
+        <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#3b5bdb"/></marker>
+      </defs>
+      <text x="20" y="22" fill="#5b6675" font-size="12" font-weight="600">正向批次 · 认购/申购/定投（钱：客户 → 基金）</text>
+      <rect x="20" y="34" width="180" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="110" y="56" text-anchor="middle" font-size="13" font-weight="600">客户银行账户</text><text x="110" y="74" text-anchor="middle" font-size="11" fill="#8a94a3">投资者</text>
+      <rect x="270" y="34" width="200" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="370" y="56" text-anchor="middle" font-size="13" font-weight="600">销售机构备付/归集账户</text><text x="370" y="74" text-anchor="middle" font-size="11" fill="#8a94a3">代销渠道</text>
+      <rect x="540" y="34" width="160" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="620" y="63" text-anchor="middle" font-size="13" font-weight="600">登记结算 / TA</text>
+      <rect x="735" y="34" width="145" height="50" rx="8" fill="#eef2ff" stroke="#3b5bdb"/><text x="807" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#3b5bdb">基金托管账户</text><text x="807" y="74" text-anchor="middle" font-size="11" fill="#3b5bdb">基金资产</text>
+      <line x1="200" y1="59" x2="266" y2="59" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="470" y1="59" x2="536" y2="59" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="700" y1="59" x2="731" y2="59" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar)"/>
+      <text x="20" y="125" fill="#3b5bdb" font-size="12" font-weight="600">逆向批次 · 赎回/分红/退款（钱：基金 → 客户）</text>
+      <line x1="735" y1="150" x2="540" y2="150" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/>
+      <line x1="470" y1="150" x2="300" y2="150" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/>
+      <rect x="270" y="165" width="200" height="42" rx="8" fill="#fdf3e3" stroke="#e8930c"/><text x="370" y="183" text-anchor="middle" font-size="12" font-weight="600" fill="#e8930c">垫资账户（快赎先行垫付）</text><text x="370" y="199" text-anchor="middle" font-size="10.5" fill="#e8930c">基金款到账后回补</text>
+      <rect x="20" y="165" width="180" height="42" rx="8" fill="#eef2ff" stroke="#3b5bdb"/><text x="110" y="191" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3b5bdb">客户银行账户（收款）</text>
+      <line x1="270" y1="186" x2="204" y2="186" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/>
+      <text x="20" y="236" font-size="11" fill="#8a94a3">不垫资：托管/基金公司 → 备付/归集账户 → 客户，慢（T+2~T+3）｜垫资：垫资账户 → 客户，快赎 T+0/T+1 到账，后续回补</text>
+    </svg>
+  </div>
+  <div class="note"><b>垫资 = 快赎的关键。</b>为了让客户 T+0/T+1 就拿到钱，先由垫资账户垫付给客户；过几天基金公司赎回款到了，再回补垫资账户。代价是占用资金、需合规垫资主体。</div>
+
+  <h3 style="margin:24px 0 8px">申购（正向）的资金清算</h3>
+  <div class="card">
+    <p>认购 / 申购 / 定投扣款，资金路径是 <span class="acc">客户银行账户 →（代扣）→ 销售机构备付/归集账户 → 登记结算 → 基金托管账户</span>。清算要点：</p>
+    <ul style="margin:8px 0 0;padding-left:20px;color:var(--sub)">
+      <li><b>应收款归集</b>：T 日受理申购、从客户卡<b>代扣</b>，T+1 确认后把申购款<b>上划</b>给基金公司/托管。</li>
+      <li><b>份额登记</b>：确认成功则给客户<b>增加</b>份额（与赎回相反）。</li>
+      <li><b>认购 vs 申购</b>：认购是新基金募集期、有资金冻结/利息处理；申购是成立后的存续期交易。两者都属正向批次。</li>
+      <li><b>退款也在这里发生</b>：申购失败、无效、金额不符的钱要<b>原路退回</b>客户，因此"退款"被划到逆向批次。</li>
+    </ul>
+  </div>
+
+  <h3 style="margin:24px 0 8px">申购 vs 赎回 · 资金清算对照表</h3>
+  <div class="fig" style="overflow-x:auto">
+  <table>
+    <tr><th style="width:120px">维度</th><th>申购 / 认购（正向批次）</th><th>赎回 / 分红（逆向批次）</th></tr>
+    <tr><td class="acc">资金方向</td><td>客户 → 基金</td><td>基金 → 客户</td></tr>
+    <tr><td class="acc">触发交易</td><td>认购、申购、定投扣款</td><td>赎回、现金分红、申购失败退款</td></tr>
+    <tr><td class="acc">核心动作</td><td><b>代扣 + 上划</b>：从客户卡扣款，归集后划给基金公司</td><td><b>回款 + 代付</b>：赎回款到账后批量打给客户</td></tr>
+    <tr><td class="acc">出款账户</td><td>客户银行账户</td><td>基金公司/托管→备付/归集账户；垫资时为<b>垫资账户</b></td></tr>
+    <tr><td class="acc">收款账户</td><td>销售机构归集账户 → 基金托管账户</td><td>客户银行账户</td></tr>
+    <tr><td class="acc">报送文件</td><td>申购申请明细 / 扣款指令 / 申购款划付文件</td><td>逆向交易明细 / 基金公司来账 / 给客户划款文件（3 个文件见第 5 节）</td></tr>
+    <tr><td class="acc">份额变动</td><td>增加</td><td>减少</td></tr>
+    <tr><td class="acc">是否垫资</td><td>一般不垫资</td><td>快赎才垫资</td></tr>
+    <tr><td class="acc">典型时点</td><td>T 申请扣款 → T+1 确认 → T+1~2 资金上交</td><td>T 申请 → T+1 确认 → T+2~3 划款到账（垫资更快）</td></tr>
+    <tr><td class="acc">对账勾稽</td><td>代扣流水 = 归集额 = 上划额</td><td>赎回明细 = 代付额；来账 = 回补额</td></tr>
+    <tr><td class="acc">常见差错</td><td>扣款失败、重复扣、金额不符 → 重扣/退汇</td><td>划款失败重发、款份不符 → 冲正/补单</td></tr>
+  </table>
+  </div>
+  <div class="tip"><b>一句话记：</b>申购是"把钱收上来、加份额"，赎回是"把钱打下去、减份额"，是同一套清算引擎的两个方向；定投/分红只是分别挂在正向、逆向批次里跑。</div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>清算在干什么：5 步全流程</h2>
+  <div class="steps">
+    <div class="step"><h4>数据接收与报送</h4><p>归集当日客户委托，日终生成申请文件报送 TA（注册登记系统）。</p></div>
+    <div class="step"><h4>确认数据处理</h4><p>T+1 收回 TA 确认数据：申购确认（增份额）、赎回确认（减份额、定赎回金额）、费用。</p></div>
+    <div class="step"><h4>份额清算 / 登记</h4><p>按确认结果登记客户份额变动，含转换、转托管、分红再投。</p></div>
+    <div class="step"><h4>资金清算 / 交收</h4><p>生成应收应付并落地划转 —— 即「划款批次」，对应下面第 5 节的三个文件。</p></div>
+    <div class="step"><h4>对账与差错处理</h4><p>账账、账实核对；不平则冲正 / 挂账 / 补单，日终必须平账。</p></div>
+  </div>
+  <h3 style="margin:22px 0 8px">清算涉及的账户体系</h3>
+  <div class="fig" style="overflow-x:auto">
+  <table>
+    <tr><th style="width:200px">账户</th><th>角色</th></tr>
+    <tr><td class="acc">客户银行账户</td><td>资金最终出入口</td></tr>
+    <tr><td class="acc">销售机构备付金/归集账户</td><td>渠道资金归集与代付中转</td></tr>
+    <tr><td class="acc">基金托管账户</td><td>基金资产真正所在（钱的源头/归宿）</td></tr>
+    <tr><td class="acc">登记结算账户（中登）</td><td>跨机构资金清算中枢</td></tr>
+    <tr><td class="acc">垫资账户</td><td>快赎先行垫付，后续回补</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>核心对照：垫资 vs 不垫资 × 三个报送文件</h2>
+  <p class="lead">做赎回划款，需向银行（如浦发）报送 3 个文件。垫资与否只改变「出款/来账账户」，文件三永远不变。</p>
+  <div class="fig" style="overflow-x:auto">
+  <table>
+    <tr><th style="width:150px">文件</th><th>作用</th><th>垫资（快赎）</th><th>不垫资（常规）</th></tr>
+    <tr>
+      <td><b>① 逆向交易明细</b><br><span class="f">=赎回确认明细</span></td>
+      <td>划款引擎核心指令：逐笔金额 + 从哪划到哪</td>
+      <td>出款：<span class="acc">垫资账户</span><br>入款：客户账户<br><span class="f">备注写垫资账户标识</span></td>
+      <td>出款：基金公司/归集账户<br>入款：客户账户<br><span class="f">⚠ 口径待与浦发确认</span></td>
+    </tr>
+    <tr>
+      <td><b>② 基金公司来账文件</b></td>
+      <td>来账核销/勾兑：钱实际从哪打进来</td>
+      <td>记录：<span class="acc">TA 信息 + 垫资账户</span><br><span class="f">钱由垫资方先出，赎回款后续回补</span></td>
+      <td>记录：<span class="acc">全部为基金公司账户</span></td>
+    </tr>
+    <tr>
+      <td><b>③ 给客户划款文件</b></td>
+      <td>批量代付：打给客户多少 + 收款账号</td>
+      <td colspan="2" style="text-align:center">与垫资无关 —— 金额 + 客户收款账号（两种模式数据一致）</td>
+    </tr>
+  </table>
+  </div>
+  <h3 style="margin:22px 0 8px">三条勾稽关系（对账口径）</h3>
+  <div class="card" style="margin-top:0">
+    <p style="margin:4px 0">1. 文件① 赎回明细总额 = 文件③ 代付总额（按笔/按金额对得上）</p>
+    <p style="margin:4px 0">2. 文件② 来账 = 对应赎回款回补额（垫资模式回补到垫资账户）</p>
+    <p style="margin:4px 0">3. 文件① 出款账户 与 文件② 账户方向要互相对应（垫资↔垫资账户、非垫资↔基金公司/归集）</p>
+  </div>
+  <div class="note"><b>需与浦发确认：</b>① 非垫资出款账户究竟是「基金公司直连客户」还是「销售机构备付/归集账户 → 客户」（实务多为后者）；② 垫资标识放哪个字段（浦发放备注，别家可能用专门字段）。</div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>划款怎么真正落地：银企直联</h2>
+  <p class="lead"><b>银企直联（H2H）= 我们的清算系统通过专线接口直接连到银行</b>，指令、划转、回单自动完成，不用人工点网银。它是把「三个文件」执行出去的那根管道。</p>
+  <div class="fig">
+    <svg viewBox="0 0 900 235" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',system-ui,sans-serif">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b6675"/></marker>
+        <marker id="arb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#3b5bdb"/></marker>
+      </defs>
+      <rect x="20" y="80" width="230" height="88" rx="10" fill="#fff" stroke="#e3e8ef"/>
+      <text x="135" y="108" text-anchor="middle" font-size="14" font-weight="600">清算系统</text><text x="135" y="130" text-anchor="middle" font-size="11" fill="#5b6675">生成划款指令 · 对账勾稽</text><text x="135" y="148" text-anchor="middle" font-size="11" fill="#5b6675">差错重发 / 冲正</text>
+      <rect x="335" y="80" width="230" height="88" rx="10" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.5"/>
+      <text x="450" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#3b5bdb">银企直联（H2H）</text><text x="450" y="130" text-anchor="middle" font-size="11" fill="#3b5bdb">专线接口 · 批量代发/代扣</text><text x="450" y="148" text-anchor="middle" font-size="11" fill="#3b5bdb">证书 + 额度 · 全程留痕</text>
+      <rect x="650" y="80" width="230" height="88" rx="10" fill="#fff" stroke="#e3e8ef"/>
+      <text x="765" y="108" text-anchor="middle" font-size="14" font-weight="600">银行账户</text><text x="765" y="130" text-anchor="middle" font-size="11" fill="#5b6675">备付/归集 · 垫资账户</text><text x="765" y="148" text-anchor="middle" font-size="11" fill="#5b6675">客户银行卡 · 基金托管</text>
+      <line x1="250" y1="106" x2="331" y2="106" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb2)"/><text x="291" y="99" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">① 指令下发</text>
+      <line x1="335" y1="143" x2="254" y2="143" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar2)"/><text x="294" y="161" text-anchor="middle" font-size="10.5" fill="#5b6675">③ 回单回流</text>
+      <line x1="565" y1="106" x2="646" y2="106" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb2)"/><text x="605" y="99" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">② 划转执行</text>
+      <line x1="650" y1="143" x2="569" y2="143" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar2)"/><text x="610" y="161" text-anchor="middle" font-size="10.5" fill="#5b6675">④ 状态回填</text>
+      <text x="20" y="210" font-size="11" fill="#8a94a3">闭环：系统算好 → 银企直联发出 → 银行执行划转 → 回单回流再对账</text>
+    </svg>
+  </div>
+  <div class="tip"><b>为什么离不开它：</b>时效（支撑快赎回补、T+0/T+1）、规模（日终百万笔批量）、准确（消除人工录入）、可对账（回单自动回流）、安全合规（专线 + 证书 + 留痕）。</div>
+
+  <h3 style="margin:24px 0 8px">清算跑在哪些系统上：链路图</h3>
+  <p class="lead">一笔申赎的资金清算，不靠单一系统，而是「销售柜台 → TA → 清算引擎 → 银企直联 → 银行账户」串起来跑批、对账。</p>
+  <div class="fig">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',system-ui,sans-serif">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b6675"/></marker>
+        <marker id="arb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#3b5bdb"/></marker>
+      </defs>
+      <rect x="10" y="95" width="155" height="74" rx="9" fill="#fff" stroke="#e3e8ef"/>
+      <text x="87" y="122" text-anchor="middle" font-size="13" font-weight="600">① 销售柜台</text>
+      <text x="87" y="142" text-anchor="middle" font-size="10.5" fill="#5b6675">恒生 OTC / 自研</text>
+      <text x="87" y="158" text-anchor="middle" font-size="10.5" fill="#8a94a3">交易受理·报送</text>
+
+      <rect x="186" y="95" width="155" height="74" rx="9" fill="#fff" stroke="#e3e8ef"/>
+      <text x="263" y="122" text-anchor="middle" font-size="13" font-weight="600">② TA 登记</text>
+      <text x="263" y="142" text-anchor="middle" font-size="10.5" fill="#5b6675">恒生 TA / 中登 TA</text>
+      <text x="263" y="158" text-anchor="middle" font-size="10.5" fill="#8a94a3">份额·确认数据</text>
+
+      <rect x="362" y="95" width="155" height="74" rx="9" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.5"/>
+      <text x="439" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="#3b5bdb">③ 清算引擎</text>
+      <text x="439" y="142" text-anchor="middle" font-size="10.5" fill="#3b5bdb">柜台/自建清算模块</text>
+      <text x="439" y="158" text-anchor="middle" font-size="10.5" fill="#3b5bdb">拆批次·指令·对账</text>
+
+      <rect x="538" y="95" width="155" height="74" rx="9" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.5"/>
+      <text x="615" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="#3b5bdb">④ 银企直联</text>
+      <text x="615" y="142" text-anchor="middle" font-size="10.5" fill="#3b5bdb">H2H / 九恒星</text>
+      <text x="615" y="158" text-anchor="middle" font-size="10.5" fill="#3b5bdb">批量代发/代扣</text>
+
+      <rect x="714" y="95" width="155" height="74" rx="9" fill="#fff" stroke="#e3e8ef"/>
+      <text x="791" y="122" text-anchor="middle" font-size="13" font-weight="600">⑤ 银行账户</text>
+      <text x="791" y="142" text-anchor="middle" font-size="10.5" fill="#5b6675">客户/备付/托管</text>
+      <text x="791" y="158" text-anchor="middle" font-size="10.5" fill="#8a94a3">钱真正落位</text>
+
+      <line x1="165" y1="120" x2="182" y2="120" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb3)"/>
+      <line x1="341" y1="120" x2="358" y2="120" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb3)"/>
+      <line x1="517" y1="120" x2="534" y2="120" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb3)"/>
+      <line x1="693" y1="120" x2="710" y2="120" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb3)"/>
+
+      <text x="173" y="112" text-anchor="middle" font-size="9.5" fill="#8a94a3">申请</text>
+      <text x="349" y="112" text-anchor="middle" font-size="9.5" fill="#8a94a3">确认</text>
+      <text x="525" y="112" text-anchor="middle" font-size="9.5" fill="#8a94a3">指令</text>
+      <text x="701" y="112" text-anchor="middle" font-size="9.5" fill="#8a94a3">划转</text>
+
+      <path d="M 791 169 C 791 215, 87 215, 87 173" fill="none" stroke="#5b6675" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#ar3)"/>
+      <text x="439" y="222" text-anchor="middle" font-size="11" fill="#5b6675">回单 / 对账数据回流（勾稽闭环）</text>
+
+      <text x="20" y="40" font-size="12" font-weight="600" fill="#3b5bdb">正向（申购/认购）：客户卡扣款 → 归集 → 上划基金公司</text>
+      <text x="20" y="60" font-size="12" font-weight="600" fill="#3b5bdb">逆向（赎回/分红）：赎回款回款 → 备付/归集 → 代付客户</text>
+    </svg>
+  </div>
+  <div class="fig" style="overflow-x:auto">
+  <table>
+    <tr><th style="width:120px">角色</th><th>① 销售 / ③ 清算</th><th>② TA</th><th>④ 资金执行</th></tr>
+    <tr><td class="acc">券商</td><td>恒生 OTC 柜台（主流）</td><td>基金公司 TA</td><td>恒生/九恒星 + 银企直联</td></tr>
+    <tr><td class="acc">银行代销</td><td>多为自研中间业务/代销系统</td><td>中登 TA + 基金公司 TA</td><td>行内核心 + 银企直联</td></tr>
+    <tr><td class="acc">独立三方</td><td>自建销售 + 清算引擎（部分接恒生/金证）</td><td>基金公司 TA + 中登 TA</td><td>银企直联 + 支付通道</td></tr>
+    <tr><td class="acc">基金公司</td><td>销售子系统</td><td>恒生 TA / 顶点 / 利通</td><td>托管行划付</td></tr>
+  </table>
+  </div>
+  <div class="note"><b>恒生柜台用不用？</b>券商侧「恒生 OTC 柜台」几乎必用；银行/三方侧多为<b>自研</b>，但 TA 层常碰到<b>恒生 TA</b>。与浦发对接时问一句"代销/清算前置是恒生 OTC 还是自研"即可定位。注意：「柜台」(销售交易) 与「TA」(登记过户) 是恒生两套不同系统，别混。</div>
+
+  <h3 style="margin:24px 0 8px">实操落地：我们的「垫资还款 & 划款清算」操作台</h3>
+  <p class="lead">前面讲的理论，落到日常就是这样一个内网系统 —— 按"银行 / 账户"维度，统一调度垫资、还款与划款报送。一笔划款的标准作业流：</p>
+  <div class="card" style="padding:14px 16px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--sub)">
+      <span class="pill">生成划款指令</span> → <span class="pill">复核划款指令</span> → <span class="pill">生成报送数据</span> → <span class="pill">划款数据导出</span> → <span class="pill">TA 批次查询</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="mod"><div class="t">垫资还款调度</div><ul><li>申请他行垫资（跨行借额度）</li><li>直连垫资还款（银企直联自动划付）</li><li>生成还款批次（回补垫资账户）</li><li>结息入账（归集账户利息）</li></ul></div>
+    <div class="mod"><div class="t">划付通道</div><ul><li>划款公募 / 私募 / 建行基本户</li><li>划付指令文件（给客户代付）</li><li>农银划拨 / 信银退款文件</li></ul></div>
+    <div class="mod hl"><div class="t">额度与风控<span class="badge">核心</span></div><ul><li>结算卡额度设置</li><li>超转隔夜垫资统计（防超限）</li><li>黑名单设置（拦截风险）</li></ul></div>
+    <div class="mod"><div class="t">服务与定时</div><ul><li>划付短信通知</li><li>历史请款 / 定时请款</li><li>超级转换（快赎 / 货基转换）</li></ul></div>
+  </div>
+  <div class="tip"><b>术语速记：</b>「日间 / 隔夜」= 垫资当天还 vs 跨天过夜占用；「归集账户」= 资金中转池；「他行垫资 vs 直连垫资」= 跨行借额度 vs 走银企直联自动划付，两者都是"垫资账户回补"的落地方式。</div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>标准时间轴（T = 交易日）</h2>
+  <div class="tl">
+    <div class="d"><b>T 日日终</b><span>汇总申请、报送 TA</span></div>
+    <div class="d"><b>T+1</b><span>收 TA 确认、份额登记、资金清算</span></div>
+    <div class="d"><b>T+1~T+2</b><span>申购款交收、赎回款回款</span></div>
+    <div class="d"><b>T+2~T+3</b><span>赎回款划付客户（不垫资）</span></div>
+    <div class="d" style="border-top-color:var(--warn)"><b style="color:var(--warn)">T+0/T+1</b><span>垫资快赎：先行到账，后续回补</span></div>
+  </div>
+  <div class="note"><b>提醒：</b>不同基金类型/渠道交收周期不同（QDII 更慢、货基可快赎 T+0），以产品参数与 TA/银行约定为准。分红、申购失败退款通常也走同一套逆向批次。</div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>新人易错点 &amp; 术语小词典</h2>
+  <div class="card">
+    <b>3 个最容易踩的坑</b>
+    <p style="margin:6px 0">① 把「基金公司账户→客户」想当然：非垫资实务里钱通常先进销售机构<b>备付/归集账户</b>再代付，账户口径务必和银行确认。</p>
+    <p style="margin:6px 0">② 忽略对账勾稽：明细总额、代付总额、来账回补三者必须按笔/按额对得上，否则垫资回补会乱。</p>
+    <p style="margin:6px 0">③ 以为文件三受垫资影响：打给客户的动作永远一致，只有文件①②区分垫资/不垫资。</p>
+  </div>
+  <div class="gloss">
+    <div class="gl"><b>TA</b>：登记过户系统，算份额与确认的源头。</div>
+    <div class="gl"><b>备付金/归集账户</b>：渠道资金中转与代付账户。</div>
+    <div class="gl"><b>正向/逆向批次</b>：钱流出/流回的独立跑批单元。</div>
+    <div class="gl"><b>垫资 / 快赎</b>：先行垫付给客户，后续回补。</div>
+    <div class="gl"><b>银企直联 H2H</b>：清算系统直连银行的划款通道。</div>
+    <div class="gl"><b>对账勾稽</b>：多方账账/账实核对到一致。</div>
+    <div class="gl"><b>冲正</b>：对错误交易做反向纠正。</div>
+    <div class="gl"><b>挂账 / 补单</b>：不平暂时挂起 / 补做缺失记录。</div>
+  </div>
+  <p class="f" style="margin-top:26px">本页为内部业务讲解，单文件离线可用。具体账户口径与字段以各家银行（如浦发）接口文档为准。</p>
+</section>
+
+</div>
+</body>
+</html>

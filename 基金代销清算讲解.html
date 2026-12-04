@@ -63,7 +63,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
 .acc{font-weight:600;color:var(--pri)}
 .note{background:var(--warn-bg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
 .tip{background:var(--ok-bg);border-left:4px solid var(--ok);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
-.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin:8px 0}
 .tl .d{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pri);border-radius:8px;padding:12px}
 .tl .d b{color:var(--pri)}
 .tl .d span{display:block;color:var(--sub);font-size:12.5px;margin-top:4px}
@@ -139,7 +139,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <rect x="300" y="168" width="200" height="42" rx="8" fill="#fdf3e3" stroke="#e8930c"/><text x="400" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="#e8930c">垫资账户（快赎先行垫付）</text><text x="400" y="202" text-anchor="middle" font-size="10.5" fill="#e8930c">基金款到账后回补</text>
       <line x1="650" y1="189" x2="504" y2="189" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/><text x="577" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">⑤ 回款</text>
       <line x1="300" y1="189" x2="194" y2="189" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/><text x="247" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">⑥ 代付</text>
-      <text x="20" y="232" font-size="10.5" fill="#8a94a3">资金只走「产品户账户 ↔ 备付/归集（垫资）账户 ↔ 基金托管账户」；TA 只收报送、回确认，钱不经过 TA</text>
+      <text x="20" y="232" font-size="10.5" fill="#8a94a3">资金只走「产品户账户 ↔ 备付/归集（垫资）账户 ↔ 基金托管账户」；我方发起的划款走<tspan font-weight="700" fill="#3b5bdb">大额通道</tspan>；TA 只收报送、回确认，钱不经过 TA</text>
     </svg>
   </div>
   <div class="note"><b>垫资 = 快赎的关键。</b>为了让产品户 T+0/T+1 就拿到钱，先由垫资账户垫付到该产品的募集/托管账户；过几天基金公司赎回款到了，再回补垫资账户。代价是占用资金、需合规垫资主体。<b>注意：</b>垫资与在途期间，资金停留在归集/垫资账户产生的<b>利息仍归产品户</b>，按季结息返还，不能算作我们的收益。</div>
@@ -181,7 +181,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
     <div class="step"><h4>数据接收与报送</h4><p>归集当日客户委托，日终生成申请文件报送 TA（注册登记系统）。</p></div>
     <div class="step"><h4>确认数据处理</h4><p>T+1 收回 TA 确认数据：申购确认（增份额）、赎回确认（减份额、定赎回金额）、费用。</p></div>
     <div class="step"><h4>份额清算 / 登记</h4><p>按确认结果登记客户份额变动，含转换、转托管、分红再投。</p></div>
-    <div class="step"><h4>资金清算 / 交收</h4><p>生成应收应付并落地划转 —— 即「划款批次」，对应下面第 5 节的三个文件；<b>在途孳息</b>按季结息、随本金返还产品户。</p></div>
+    <div class="step"><h4>资金清算 / 交收</h4><p>生成应收应付并落地划转 —— 即「划款批次」<b>（走大额通道）</b>，对应下面第 5 节的三个文件；<b>在途孳息</b>按季结息、随本金返还产品户。</p></div>
     <div class="step"><h4>对账与差错处理</h4><p><b>账账</b>（我方台账 ↔ TA 确认 ↔ 银行回单）与<b>账实</b>（账面余额 ↔ 银行实到账）双向核对；不平则冲正 / 挂账 / 补单，日终必须平账。</p></div>
   </div>
   <h3 style="margin:22px 0 8px">清算涉及的账户体系</h3>
@@ -251,6 +251,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <text x="20" y="210" font-size="11" fill="#8a94a3">闭环：系统算好 → 银企直联发出 → 银行执行划转 → 回单回流再对账</text>
     </svg>
   </div>
+  <div class="note"><b>走哪条通道：</b>我们发起的划款（第 3 节图里的 <b>② 上划申购款</b>、<b>⑥ 代付赎回款</b>）单笔金额大、要求当天到账，走 <b>大额实时支付通道（HVPS）</b>；小额分散业务才走小额批量或超级网银。<b>大额只跑法定工作日</b>，客户发起截止一般在 <b>17:15</b> 前后（以浦发书面通知为准），逾时排队到次一工作日，遇周末、节假日顺延。</div>
   <div class="tip"><b>为什么离不开它：</b>时效（支撑快赎回补、T+0/T+1）、规模（日终百万笔批量）、准确（消除人工录入）、可对账（回单自动回流）、安全合规（专线 + 证书 + 留痕）。</div>
 
   <h3 style="margin:24px 0 8px">清算跑在哪些系统上：链路图</h3>
@@ -336,8 +337,9 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
     <div class="d"><b>T+1~T+2</b><span>申购款交收、赎回款回款</span></div>
     <div class="d"><b>T+2~T+3</b><span>赎回款划付客户（不垫资）</span></div>
     <div class="d" style="border-top-color:var(--warn)"><b style="color:var(--warn)">T+0/T+1</b><span>垫资快赎：先行到账，后续回补</span></div>
+    <div class="d" style="border-top-color:var(--err)"><b style="color:var(--err)">每工作日 17:15</b><span>大额通道截止：划款批次须在此前发出</span></div>
   </div>
-  <div class="note"><b>提醒：</b>不同基金类型/渠道交收周期不同（QDII 更慢、货基可快赎 T+0），以产品参数与 TA/银行约定为准。分红、申购失败退款通常也走同一套逆向批次。</div>
+  <div class="note"><b>提醒：</b>不同基金类型/渠道交收周期不同（QDII 更慢、货基可快赎 T+0），以产品参数与 TA/银行约定为准。分红、申购失败退款通常也走同一套逆向批次。<b>划款走大额通道，只跑法定工作日</b>，遇周末、节假日一律顺延到次一工作日。</div>
 </section>
 
 </div>

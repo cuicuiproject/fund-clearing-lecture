@@ -281,16 +281,14 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <text x="20" y="60" font-size="12" font-weight="600" fill="#3b5bdb">逆向（赎回/分红）：赎回款回款 → 备付/归集 → 代付客户</text>
     </svg>
   </div>
+  <p class="lead" style="margin-top:24px">只看我们（独立第三方销售机构）这一条链路，四段典型选型是：</p>
   <div class="fig" style="overflow-x:auto">
   <table>
     <tr><th style="width:120px">角色</th><th>① 销售 / ③ 清算</th><th>② TA</th><th>④ 资金执行</th></tr>
-    <tr><td class="acc">券商</td><td>恒生 OTC 柜台（主流）</td><td>基金公司 TA</td><td>恒生/九恒星 + 银企直联</td></tr>
-    <tr><td class="acc">银行代销</td><td>多为自研中间业务/代销系统</td><td>中登 TA + 基金公司 TA</td><td>行内核心 + 银企直联</td></tr>
     <tr><td class="acc">独立三方</td><td>自建销售 + 清算引擎（部分接恒生/金证）</td><td>基金公司 TA + 中登 TA</td><td>银企直联 + 支付通道</td></tr>
-    <tr><td class="acc">基金公司</td><td>销售子系统</td><td>恒生 TA / 顶点 / 利通</td><td>托管行划付</td></tr>
   </table>
   </div>
-  <div class="note"><b>恒生柜台用不用？</b>券商侧「恒生 OTC 柜台」几乎必用；银行/三方侧多为<b>自研</b>，但 TA 层常碰到<b>恒生 TA</b>。与浦发对接时问一句"代销/清算前置是恒生 OTC 还是自研"即可定位。注意：「柜台」(销售交易) 与「TA」(登记过户) 是恒生两套不同系统，别混。</div>
+  <div class="note"><b>恒生柜台用不用？</b>独立三方侧销售与清算多为<b>自研</b>（部分接恒生/金证），但 TA 层常碰到<b>恒生 TA</b>。与浦发对接时问一句"代销/清算前置是恒生 OTC 还是自研"即可定位。注意：「柜台」(销售交易) 与「TA」(登记过户) 是恒生两套不同系统，别混。</div>
 
   <h3 style="margin:24px 0 8px">实操落地：我们的「垫资还款 & 划款清算」操作台</h3>
   <p class="lead">前面讲的理论，落到日常就是这样一个内网系统 —— 按"银行 / 账户"维度，统一调度垫资、还款与划款报送。一笔划款的标准作业流：</p>

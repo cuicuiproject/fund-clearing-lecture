@@ -69,17 +69,18 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
 
 <section id="s1">
   <h2><span class="n">1</span>先搞懂：作为代销机构，我们在做什么</h2>
-  <p class="lead">一句话：<b>机构客户在我们这里买/卖基金，我们要保证「份额算对、钱交准、账对平」。</b></p>
+  <p class="lead">一句话：<b>产品户在我们这里买/卖基金，我们要保证「份额算对、钱交准、账对平」。</b></p>
   <div class="card">
-    <p>以一笔赎回为例：<b>按 T 日净值把份额折算成金额，基金侧出款，我们再代付到机构客户账户</b>。这条链上只有四类角色，缺一不可：</p>
+    <p>以一笔赎回为例：<b>按 T 日净值把份额折算成金额，基金侧出款，我们再代付到产品户账户</b>。这条链上只有四类角色，缺一不可：</p>
     <div class="roles">
-      <div><b>机构客户</b><span class="d">发起申赎 · 钱的起点与终点</span></div>
+      <div><b>产品户</b><span class="d">理财子产品 · 通道专户</span></div>
       <div class="hl"><b>我们 · 独立三方<span class="badge">本页视角</span></b><span class="d">受理交易 · 归集备付 · 代付落地</span></div>
       <div><b>基金公司 + TA</b><span class="d">按净值算份额 · 出确认登记</span></div>
       <div><b>托管行</b><span class="d">资产存放 · 出款源头与归宿</span></div>
     </div>
-    <p style="margin-bottom:0">正常资金路径：<span class="acc">托管账户（基金资产）→ 我们的备付/归集账户 → 机构客户账户</span>；申购方向相反，从机构客户账户代扣后逐级上划。赎回款到账慢，是因为要先等 TA 确认、再等银行按批代付，并不是钱转得慢。</p>
+    <p style="margin-bottom:0">正常资金路径：<span class="acc">托管账户（基金资产）→ 我们的备付/归集账户 → 产品户账户</span>；申购方向相反，从产品户账户代扣后逐级上划。赎回款到账慢，是因为要先等 TA 确认、再等银行按批代付，并不是钱转得慢。</p>
   </div>
+  <div class="tip"><b>我们的客户都是「产品户」：</b>既不是自然人，也不是普通企业户，而是<b>一只资管产品开立的账户</b>，管理人是理财子公司。常见两类：<b>① 理财子自营产品户</b>——理财子公司自己发行的理财产品；<b>② 理财子通道专户</b>——其他机构借道理财子的资管计划 / 专户。所以清算时<b>一个产品就是一个户</b>：份额、资金、对账都按产品维度隔离，串户就是重大差错。</div>
 </section>
 
 <section id="s2">
@@ -102,8 +103,8 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <h2><span class="n">3</span>钱怎么走：正向 / 逆向 与 垫资</h2>
   <p class="lead">清算系统把资金往来分成两个方向，<b>申购和赎回都有各自的资金清算工作</b>，各自独立跑批、独立对账：</p>
   <div class="card">
-    <span class="pill">正向批次</span> 钱从客户流出：认购 / 申购<br>
-    <span class="pill" style="margin-top:8px">逆向批次</span> 钱从基金流回客户：赎回 / 分红 / 申购失败退款
+    <span class="pill">正向批次</span> 钱从产品户流出：认购 / 申购<br>
+    <span class="pill" style="margin-top:8px">逆向批次</span> 钱从基金流回产品户：赎回 / 分红 / 申购失败退款
   </div>
   <div class="fig">
     <svg viewBox="10 12 850 226" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei',system-ui,sans-serif">
@@ -111,8 +112,8 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
         <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8a94a3"/></marker>
         <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#3b5bdb"/></marker>
       </defs>
-      <text x="20" y="24" fill="#5b6675" font-size="12" font-weight="600">正向批次 · 认购 / 申购（钱：机构客户 → 基金托管账户）</text>
-      <rect x="20" y="32" width="170" height="46" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="105" y="54" text-anchor="middle" font-size="13" font-weight="600">机构客户账户</text><text x="105" y="72" text-anchor="middle" font-size="11" fill="#8a94a3">机构客户</text>
+      <text x="20" y="24" fill="#5b6675" font-size="12" font-weight="600">正向批次 · 认购 / 申购（钱：产品户 → 基金托管账户）</text>
+      <rect x="20" y="32" width="170" height="46" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="105" y="54" text-anchor="middle" font-size="13" font-weight="600">产品户账户</text><text x="105" y="72" text-anchor="middle" font-size="11" fill="#8a94a3">产品户</text>
       <rect x="300" y="32" width="200" height="46" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="400" y="54" text-anchor="middle" font-size="13" font-weight="600">销售机构备付/归集账户</text><text x="400" y="72" text-anchor="middle" font-size="11" fill="#8a94a3">代销渠道</text>
       <rect x="650" y="32" width="200" height="178" rx="8" fill="#eef2ff" stroke="#3b5bdb"/><text x="750" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#3b5bdb">基金托管账户</text><text x="750" y="126" text-anchor="middle" font-size="11" fill="#3b5bdb">基金资产</text><text x="750" y="144" text-anchor="middle" font-size="11" fill="#3b5bdb">募集专户 · 赎回款出处</text>
       <line x1="190" y1="55" x2="296" y2="55" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/><text x="243" y="47" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">① 代扣</text>
@@ -120,21 +121,21 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <rect x="375" y="98" width="190" height="42" rx="8" fill="#f7f8fa" stroke="#b6bec8" stroke-dasharray="5,4"/><text x="470" y="116" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5b6675">登记结算 / TA</text><text x="470" y="132" text-anchor="middle" font-size="10" fill="#8a94a3">份额登记 · 确认数据（不动钱）</text>
       <line x1="420" y1="82" x2="420" y2="96" stroke="#8a94a3" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ar)"/><text x="414" y="92" text-anchor="end" font-size="10" fill="#8a94a3">③ 报送</text>
       <line x1="520" y1="96" x2="520" y2="82" stroke="#8a94a3" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ar)"/><text x="526" y="92" text-anchor="start" font-size="10" fill="#8a94a3">④ 确认</text>
-      <text x="20" y="160" fill="#3b5bdb" font-size="12" font-weight="600">逆向批次 · 赎回 / 分红 / 退款（钱：基金托管账户 → 机构客户）</text>
-      <rect x="20" y="168" width="170" height="42" rx="8" fill="#eef2ff" stroke="#3b5bdb"/><text x="105" y="194" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3b5bdb">机构客户账户（收款）</text>
+      <text x="20" y="160" fill="#3b5bdb" font-size="12" font-weight="600">逆向批次 · 赎回 / 分红 / 退款（钱：基金托管账户 → 产品户）</text>
+      <rect x="20" y="168" width="170" height="42" rx="8" fill="#eef2ff" stroke="#3b5bdb"/><text x="105" y="194" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3b5bdb">产品户账户（收款）</text>
       <rect x="300" y="168" width="200" height="42" rx="8" fill="#fdf3e3" stroke="#e8930c"/><text x="400" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="#e8930c">垫资账户（快赎先行垫付）</text><text x="400" y="202" text-anchor="middle" font-size="10.5" fill="#e8930c">基金款到账后回补</text>
       <line x1="650" y1="189" x2="504" y2="189" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/><text x="577" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">⑤ 回款</text>
       <line x1="300" y1="189" x2="194" y2="189" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb)"/><text x="247" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">⑥ 代付</text>
-      <text x="20" y="232" font-size="10.5" fill="#8a94a3">资金只走「机构客户账户 ↔ 备付/归集（垫资）账户 ↔ 基金托管账户」；TA 只收报送、回确认，钱不经过 TA</text>
+      <text x="20" y="232" font-size="10.5" fill="#8a94a3">资金只走「产品户账户 ↔ 备付/归集（垫资）账户 ↔ 基金托管账户」；TA 只收报送、回确认，钱不经过 TA</text>
     </svg>
   </div>
-  <div class="note"><b>垫资 = 快赎的关键。</b>为了让客户 T+0/T+1 就拿到钱，先由垫资账户垫付给客户；过几天基金公司赎回款到了，再回补垫资账户。代价是占用资金、需合规垫资主体。</div>
+  <div class="note"><b>垫资 = 快赎的关键。</b>为了让产品户 T+0/T+1 就拿到钱，先由垫资账户垫付给产品户；过几天基金公司赎回款到了，再回补垫资账户。代价是占用资金、需合规垫资主体。</div>
 
   <h3 style="margin:24px 0 8px">申购（正向）的资金清算</h3>
   <div class="card">
-    <p>认购 / 申购扣款，资金路径是 <span class="acc">机构客户账户 →（代扣）→ 销售机构备付/归集账户 →（上划）→ 基金托管账户（募集专户）</span>。TA 只收报送、回确认，不经手资金。清算要点：</p>
+    <p>认购 / 申购扣款，资金路径是 <span class="acc">产品户账户 →（代扣）→ 销售机构备付/归集账户 →（上划）→ 基金托管账户（募集专户）</span>。TA 只收报送、回确认，不经手资金。清算要点：</p>
     <ul style="margin:8px 0 0;padding-left:20px;color:var(--sub)">
-      <li><b>应收款归集</b>：T 日受理申购、从机构客户账户<b>代扣</b>，T+1 确认后把申购款<b>上划</b>给基金公司/托管。</li>
+      <li><b>应收款归集</b>：T 日受理申购、从产品户账户<b>代扣</b>，T+1 确认后把申购款<b>上划</b>给基金公司/托管。</li>
       <li><b>份额登记</b>：确认成功则给客户<b>增加</b>份额（与赎回相反）。</li>
       <li><b>认购 vs 申购</b>：认购是新基金募集期、有资金冻结/利息处理；申购是成立后的存续期交易。两者都属正向批次。</li>
       <li><b>退款也在这里发生</b>：申购失败、无效、金额不符的钱要<b>原路退回</b>客户，因此"退款"被划到逆向批次。</li>
@@ -145,11 +146,11 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <div class="fig" style="overflow-x:auto">
   <table>
     <tr><th style="width:120px">维度</th><th>申购 / 认购（正向批次）</th><th>赎回 / 分红（逆向批次）</th></tr>
-    <tr><td class="acc">资金方向</td><td>客户 → 基金</td><td>基金 → 客户</td></tr>
+    <tr><td class="acc">资金方向</td><td>产品户 → 基金</td><td>基金 → 产品户</td></tr>
     <tr><td class="acc">触发交易</td><td>认购、申购扣款</td><td>赎回、现金分红、申购失败退款</td></tr>
-    <tr><td class="acc">核心动作</td><td><b>代扣 + 上划</b>：从机构客户账户扣款，归集后划给基金公司</td><td><b>回款 + 代付</b>：赎回款到账后批量打给客户</td></tr>
-    <tr><td class="acc">出款账户</td><td>机构客户账户</td><td>基金公司/托管→备付/归集账户；垫资时为<b>垫资账户</b></td></tr>
-    <tr><td class="acc">收款账户</td><td>销售机构归集账户 → 基金托管账户</td><td>机构客户账户</td></tr>
+    <tr><td class="acc">核心动作</td><td><b>代扣 + 上划</b>：从产品户账户扣款，归集后划给基金公司</td><td><b>回款 + 代付</b>：赎回款到账后批量打给客户</td></tr>
+    <tr><td class="acc">出款账户</td><td>产品户账户</td><td>基金公司/托管→备付/归集账户；垫资时为<b>垫资账户</b></td></tr>
+    <tr><td class="acc">收款账户</td><td>销售机构归集账户 → 基金托管账户</td><td>产品户账户</td></tr>
     <tr><td class="acc">报送文件</td><td>申购申请明细 / 扣款指令 / 申购款划付文件</td><td>逆向交易明细 / 基金公司来账 / 给客户划款文件（3 个文件见第 5 节）</td></tr>
     <tr><td class="acc">份额变动</td><td>增加</td><td>减少</td></tr>
     <tr><td class="acc">是否垫资</td><td>一般不垫资</td><td>快赎才垫资</td></tr>
@@ -174,7 +175,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <div class="fig" style="overflow-x:auto">
   <table>
     <tr><th style="width:200px">账户</th><th>角色</th></tr>
-    <tr><td class="acc">机构客户账户</td><td>资金最终出入口</td></tr>
+    <tr><td class="acc">产品户账户</td><td>资金最终出入口</td></tr>
     <tr><td class="acc">销售机构备付金/归集账户</td><td>渠道资金归集与代付中转</td></tr>
     <tr><td class="acc">基金托管账户</td><td>基金资产真正所在（钱的源头/归宿）</td></tr>
     <tr><td class="acc">登记结算 / TA（中登）</td><td>份额登记与确认，只管数据、不划资金</td></tr>
@@ -192,8 +193,8 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
     <tr>
       <td><b>① 逆向交易明细</b><br><span class="f">=赎回确认明细</span></td>
       <td>划款引擎核心指令：逐笔金额 + 从哪划到哪</td>
-      <td>出款：<span class="acc">垫资账户</span><br>入款：机构客户账户<br><span class="f">备注写垫资账户标识</span></td>
-      <td>出款：基金公司/归集账户<br>入款：机构客户账户<br><span class="f">⚠ 口径待与浦发确认</span></td>
+      <td>出款：<span class="acc">垫资账户</span><br>入款：产品户账户<br><span class="f">备注写垫资账户标识</span></td>
+      <td>出款：基金公司/归集账户<br>入款：产品户账户<br><span class="f">⚠ 口径待与浦发确认</span></td>
     </tr>
     <tr>
       <td><b>② 基金公司来账文件</b></td>
@@ -231,7 +232,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <rect x="335" y="80" width="230" height="88" rx="10" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.5"/>
       <text x="450" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#3b5bdb">银企直联（H2H）</text><text x="450" y="130" text-anchor="middle" font-size="11" fill="#3b5bdb">专线接口 · 批量代发/代扣</text><text x="450" y="148" text-anchor="middle" font-size="11" fill="#3b5bdb">证书 + 额度 · 全程留痕</text>
       <rect x="650" y="80" width="230" height="88" rx="10" fill="#fff" stroke="#e3e8ef"/>
-      <text x="765" y="108" text-anchor="middle" font-size="14" font-weight="600">银行账户</text><text x="765" y="130" text-anchor="middle" font-size="11" fill="#5b6675">备付/归集 · 垫资账户</text><text x="765" y="148" text-anchor="middle" font-size="11" fill="#5b6675">机构客户账户 · 基金托管</text>
+      <text x="765" y="108" text-anchor="middle" font-size="14" font-weight="600">银行账户</text><text x="765" y="130" text-anchor="middle" font-size="11" fill="#5b6675">备付/归集 · 垫资账户</text><text x="765" y="148" text-anchor="middle" font-size="11" fill="#5b6675">产品户账户 · 基金托管</text>
       <line x1="250" y1="106" x2="331" y2="106" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb2)"/><text x="291" y="99" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">① 指令下发</text>
       <line x1="335" y1="143" x2="254" y2="143" stroke="#5b6675" stroke-width="1.5" marker-end="url(#ar2)"/><text x="294" y="161" text-anchor="middle" font-size="10.5" fill="#5b6675">③ 回单回流</text>
       <line x1="565" y1="106" x2="646" y2="106" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arb2)"/><text x="605" y="99" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3b5bdb">② 划转执行</text>
@@ -287,7 +288,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <path d="M 791 169 C 791 215, 87 215, 87 173" fill="none" stroke="#5b6675" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#ar3)"/>
       <text x="439" y="222" text-anchor="middle" font-size="11" fill="#5b6675">回单 / 对账数据回流（勾稽闭环）</text>
 
-      <text x="20" y="40" font-size="12" font-weight="600" fill="#3b5bdb">正向（申购/认购）：机构客户账户扣款 → 归集 → 上划基金公司</text>
+      <text x="20" y="40" font-size="12" font-weight="600" fill="#3b5bdb">正向（申购/认购）：产品户账户扣款 → 归集 → 上划基金公司</text>
       <text x="20" y="60" font-size="12" font-weight="600" fill="#3b5bdb">逆向（赎回/分红）：赎回款回款 → 备付/归集 → 代付客户</text>
     </svg>
   </div>

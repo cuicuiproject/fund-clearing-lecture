@@ -102,7 +102,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <h2><span class="n">3</span>钱怎么走：正向 / 逆向 与 垫资</h2>
   <p class="lead">清算系统把资金往来分成两个方向，<b>申购和赎回都有各自的资金清算工作</b>，各自独立跑批、独立对账：</p>
   <div class="card">
-    <span class="pill">正向批次</span> 钱从客户流出：认购 / 申购 / 定投<br>
+    <span class="pill">正向批次</span> 钱从客户流出：认购 / 申购<br>
     <span class="pill" style="margin-top:8px">逆向批次</span> 钱从基金流回客户：赎回 / 分红 / 申购失败退款
   </div>
   <div class="fig">
@@ -111,7 +111,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
         <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b6675"/></marker>
         <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#3b5bdb"/></marker>
       </defs>
-      <text x="20" y="22" fill="#5b6675" font-size="12" font-weight="600">正向批次 · 认购/申购/定投（钱：客户 → 基金）</text>
+      <text x="20" y="22" fill="#5b6675" font-size="12" font-weight="600">正向批次 · 认购/申购（钱：客户 → 基金）</text>
       <rect x="20" y="34" width="180" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="110" y="56" text-anchor="middle" font-size="13" font-weight="600">机构客户账户</text><text x="110" y="74" text-anchor="middle" font-size="11" fill="#8a94a3">机构客户</text>
       <rect x="270" y="34" width="200" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="370" y="56" text-anchor="middle" font-size="13" font-weight="600">销售机构备付/归集账户</text><text x="370" y="74" text-anchor="middle" font-size="11" fill="#8a94a3">代销渠道</text>
       <rect x="540" y="34" width="160" height="50" rx="8" fill="#fff" stroke="#e3e8ef"/><text x="620" y="63" text-anchor="middle" font-size="13" font-weight="600">登记结算 / TA</text>
@@ -132,7 +132,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
 
   <h3 style="margin:24px 0 8px">申购（正向）的资金清算</h3>
   <div class="card">
-    <p>认购 / 申购 / 定投扣款，资金路径是 <span class="acc">机构客户账户 →（代扣）→ 销售机构备付/归集账户 → 登记结算 → 基金托管账户</span>。清算要点：</p>
+    <p>认购 / 申购扣款，资金路径是 <span class="acc">机构客户账户 →（代扣）→ 销售机构备付/归集账户 → 登记结算 → 基金托管账户</span>。清算要点：</p>
     <ul style="margin:8px 0 0;padding-left:20px;color:var(--sub)">
       <li><b>应收款归集</b>：T 日受理申购、从机构客户账户<b>代扣</b>，T+1 确认后把申购款<b>上划</b>给基金公司/托管。</li>
       <li><b>份额登记</b>：确认成功则给客户<b>增加</b>份额（与赎回相反）。</li>
@@ -146,7 +146,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <table>
     <tr><th style="width:120px">维度</th><th>申购 / 认购（正向批次）</th><th>赎回 / 分红（逆向批次）</th></tr>
     <tr><td class="acc">资金方向</td><td>客户 → 基金</td><td>基金 → 客户</td></tr>
-    <tr><td class="acc">触发交易</td><td>认购、申购、定投扣款</td><td>赎回、现金分红、申购失败退款</td></tr>
+    <tr><td class="acc">触发交易</td><td>认购、申购扣款</td><td>赎回、现金分红、申购失败退款</td></tr>
     <tr><td class="acc">核心动作</td><td><b>代扣 + 上划</b>：从机构客户账户扣款，归集后划给基金公司</td><td><b>回款 + 代付</b>：赎回款到账后批量打给客户</td></tr>
     <tr><td class="acc">出款账户</td><td>机构客户账户</td><td>基金公司/托管→备付/归集账户；垫资时为<b>垫资账户</b></td></tr>
     <tr><td class="acc">收款账户</td><td>销售机构归集账户 → 基金托管账户</td><td>机构客户账户</td></tr>
@@ -158,7 +158,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
     <tr><td class="acc">常见差错</td><td>扣款失败、重复扣、金额不符 → 重扣/退汇</td><td>划款失败重发、款份不符 → 冲正/补单</td></tr>
   </table>
   </div>
-  <div class="tip"><b>一句话记：</b>申购是"把钱收上来、加份额"，赎回是"把钱打下去、减份额"，是同一套清算引擎的两个方向；定投/分红只是分别挂在正向、逆向批次里跑。</div>
+  <div class="tip"><b>一句话记：</b>申购是"把钱收上来、加份额"，赎回是"把钱打下去、减份额"，是同一套清算引擎的两个方向；分红、申购失败退款则挂在逆向批次里跑。</div>
 </section>
 
 <section id="s4">

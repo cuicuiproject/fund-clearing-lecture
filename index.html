@@ -194,7 +194,7 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
       <td><b>① 逆向交易明细</b><br><span class="f">=赎回确认明细</span></td>
       <td>划款引擎核心指令：逐笔金额 + 从哪划到哪</td>
       <td>出款：<span class="acc">垫资账户</span><br>入款：产品户账户<br><span class="f">备注写垫资账户标识</span></td>
-      <td>出款：基金公司/归集账户<br>入款：产品户账户<br><span class="f">⚠ 口径待与浦发确认</span></td>
+      <td>出款：<span class="acc">销售机构备付/归集账户</span><br>入款：产品户账户<br><span class="f">基金公司不直连产品户</span></td>
     </tr>
     <tr>
       <td><b>② 基金公司来账文件</b></td>
@@ -213,9 +213,9 @@ th{background:#f0f3f8;font-weight:600;color:var(--sub);font-size:12.5px}
   <div class="card" style="margin-top:0">
     <p style="margin:4px 0">1. 文件① 赎回明细总额 = 文件③ 代付总额（按笔/按金额对得上）</p>
     <p style="margin:4px 0">2. 文件② 来账 = 对应赎回款回补额（垫资模式回补到垫资账户）</p>
-    <p style="margin:4px 0">3. 文件① 出款账户 与 文件② 账户方向要互相对应（垫资↔垫资账户、非垫资↔基金公司/归集）</p>
+    <p style="margin:4px 0">3. 文件① 的出款账户要与文件② 的来账账户对得上：垫资模式出款走<b>垫资账户</b>，非垫资模式出款走<b>备付/归集账户</b>（来账来自基金公司）</p>
   </div>
-  <div class="note"><b>需与浦发确认：</b>① 非垫资出款账户究竟是「基金公司直连客户」还是「销售机构备付/归集账户 → 客户」（实务多为后者）；② 垫资标识放哪个字段（浦发放备注，别家可能用专门字段）。</div>
+  <div class="note"><b>口径已确认：</b>非垫资模式下，赎回款先由基金公司划到<b>销售机构备付/归集账户</b>，再由该账户代付到产品户账户 —— <b>基金公司不直连产品户</b>。仍待与浦发确认的只有一项：垫资标识放在哪个字段（浦发放备注，别家可能用专门字段）。</div>
 </section>
 
 <section id="s6">
